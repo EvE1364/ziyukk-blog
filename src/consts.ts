@@ -1,5 +1,5 @@
 export const SITE = {
-  name: '自言自語',
+  name: '自語',
   author: '風懷',
   description: '隨筆、筆記與雜想',
   tagline: '寫字的地方',
