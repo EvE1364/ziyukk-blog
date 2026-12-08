@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE } from '../consts';
+import { getCollection } from 'astro:content';
+
+const posts = (
+  await getCollection('posts', ({ data }) => !data.draft)
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <h1 class="visually-hidden">{SITE.name}</h1>
+
+  <div class="section-head">
+    <p class="section-label">最新文章</p>
+    <a class="more-link" href="/posts/">全部文章 →</a>
+  </div>
+
+  {
+    posts.length === 0 ? (
+      <p class="empty">還沒寫東西呢。</p>
+    ) : (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li>
+            <PostCard post={post} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>

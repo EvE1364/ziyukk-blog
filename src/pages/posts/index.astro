@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { SITE } from '../../consts';
+import { getCollection } from 'astro:content';
+
+const posts = (
+  await getCollection('posts', ({ data }) => !data.draft)
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+
+const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
+---
+
+<BaseLayout title={`文章 · ${SITE.name}`} description="全部文章">
+  <header class="page-header">
+    <p class="eyebrow">文章</p>
+    <h1 class="page-title">全部文章</h1>
+    <p class="page-lead">共 {posts.length} 篇，新到舊排列。</p>
+  </header>
+
+  {
+    tags.length > 0 && (
+      <div class="tag-filter" data-tag-filter>
+        <button class="filter-chip is-active" type="button" data-tag="" aria-pressed="true">
+          全部
+        </button>
+        {tags.map(([tag, count]) => (
+          <button class="filter-chip" type="button" data-tag={tag} aria-pressed="false">
+            {tag}
+            <span class="tag-count">{count}</span>
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    posts.length === 0 ? (
+      <p class="empty">還沒寫東西呢。</p>
+    ) : (
+      <ul class="post-list" data-post-list>
+        {posts.map((post) => (
+          <li data-tags={post.data.tags.join(',')}>
+            <PostCard post={post} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <script>
+    const filter = document.querySelector('[data-tag-filter]');
+    const list = document.querySelector('[data-post-list]');
+
+    if (filter && list) {
+      const chips = filter.querySelectorAll('[data-tag]');
+      const items = list.querySelectorAll(':scope > li');
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const active = chip.dataset.tag ?? '';
+
+          chips.forEach((other) => {
+            const isActive = other === chip;
+            other.classList.toggle('is-active', isActive);
+            other.setAttribute('aria-pressed', String(isActive));
+          });
+
+          items.forEach((item) => {
+            const itemTags = (item.dataset.tags ?? '')
+              .split(',')
+              .filter(Boolean);
+            item.hidden = active !== '' && !itemTags.includes(active);
+          });
+        });
+      });
+    }
+  </script>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout title={`關於 · ${SITE.name}`} description="關於這個博客">
+  <article class="prose">
+    <h1 style="font-family: var(--font-serif); margin-top: 0;">關於</h1>
+
+    <p>
+      我是{SITE.author}。這是自己動手搭的小博客，不掛在任何平台的推薦流裡。文章都是直接寫
+      Markdown，構建成靜態網頁，圖簡單也圖清靜。
+    </p>
+
+    <p>
+      這裡可能會寫技術筆記，也會寫些生活裡的小事——兩種混在一起，用標籤分開。
+    </p>
+
+    <p>如果你想找什麼，去翻翻<a href="/tags/">標籤</a>吧。</p>
+  </article>
+</BaseLayout>

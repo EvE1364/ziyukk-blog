@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../consts';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+
+const counts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+}
+
+const tags = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+---
+
+<BaseLayout title={`標籤 · ${SITE.name}`} description="按標籤瀏覽文章">
+  <header class="page-header">
+    <p class="eyebrow">索引</p>
+    <h1 class="page-title">標籤</h1>
+    <p class="page-lead">按標籤找文章。</p>
+  </header>
+
+  {
+    tags.length === 0 ? (
+      <p class="empty">還沒有標籤。</p>
+    ) : (
+      <ul class="tag-cloud">
+        {tags.map(([tag, count]) => (
+          <li>
+            <a href={`/tags/${encodeURIComponent(tag)}/`}>
+              {tag}
+              <span class="tag-count">{count}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>
