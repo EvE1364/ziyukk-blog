@@ -19,3 +19,6 @@ pnpm-debug.log*
 # 驗收截圖（本地預覽用，不進版本庫）
 /preview-*.png
 /404-current.png
+
+# 本機發文工具（不進版本庫）
+/scripts/
