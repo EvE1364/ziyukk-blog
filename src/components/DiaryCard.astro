@@ -19,7 +19,7 @@ const weekday = new Intl.DateTimeFormat('zh-HK', {
   timeZone: 'Asia/Hong_Kong',
 }).format(date);
 
-// 列表卡片只取正文開頭，不另外要求寫摘要
+// 列表只取正文開頭；全文在 /diary/<id>/，整張卡都是連結
 const plain = (entry.body ?? '')
   .replace(/```[\s\S]*?```/g, ' ')
   .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
@@ -27,28 +27,20 @@ const plain = (entry.body ?? '')
   .replace(/[#>*_`~]/g, ' ')
   .replace(/\s+/g, ' ')
   .trim();
-const excerpt = plain.length > 64 ? `${plain.slice(0, 64)}…` : plain;
+const excerpt = plain.length > 96 ? `${plain.slice(0, 96)}…` : plain;
 ---
 
 <article class="diary-entry">
-  <div class="diary-date">
-    <time datetime={date.toISOString()}>{dayText}</time>
-    <span class="diary-weekday">{weekday}</span>
-  </div>
+  <a class="diary-entry-link" href={`/diary/${entry.id}/`}>
+    <div class="diary-date">
+      <time datetime={date.toISOString()}>{dayText}</time>
+      <span class="diary-weekday">{weekday}</span>
+    </div>
 
-  <div class="diary-main">
-    {
-      title ? (
-        <h2>
-          <a href={`/diary/${entry.id}/`}>{title}</a>
-        </h2>
-      ) : (
-        <h2 class="visually-hidden">
-          <a href={`/diary/${entry.id}/`}>{dayText} 的日記</a>
-        </h2>
-      )
-    }
-    {excerpt && <p class="diary-excerpt">{excerpt}</p>}
-    {mood && <span class="diary-mood">{mood}</span>}
-  </div>
+    <div class="diary-main">
+      {title && <h2>{title}</h2>}
+      {excerpt && <span class="diary-excerpt">{excerpt}</span>}
+      {mood && <span class="diary-mood">{mood}</span>}
+    </div>
+  </a>
 </article>
