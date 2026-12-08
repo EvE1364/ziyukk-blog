@@ -4,9 +4,13 @@ import { SITE } from '../consts';
 ---
 
 <BaseLayout title={`關於 · ${SITE.name}`} description="關於這個博客">
-  <article class="prose">
-    <h1 style="font-family: var(--font-serif); margin-top: 0;">關於</h1>
+  <header class="page-header">
+    <p class="eyebrow">關於</p>
+    <h1 class="page-title">關於</h1>
+    <p class="page-lead">{SITE.tagline}</p>
+  </header>
 
+  <article class="prose about-body">
     <p>
       有時，我會想寫些什麼，卻不知寫在哪裡。於是在一個普通的日子裡，我創建了這個屬於自己的寫作空間。
     </p>
