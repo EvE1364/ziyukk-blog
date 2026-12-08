@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../consts';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('diary', ({ data }) => !data.draft)).sort((a, b) => {
+    const byDate = b.data.date.valueOf() - a.data.date.valueOf();
+    return byDate !== 0 ? byDate : a.id.localeCompare(b.id);
+  });
+
+  return entries.map((entry, index) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      // 陣列是新到舊：index - 1 較新、index + 1 較舊
+      newer: entries[index - 1] ?? null,
+      older: entries[index + 1] ?? null,
+    },
+  }));
+}
+
+const { entry, newer, older } = Astro.props;
+const { Content } = await render(entry);
+const { title, date, mood } = entry.data;
+
+const format = (options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat('zh-HK', { timeZone: 'Asia/Hong_Kong', ...options }).format(date);
+
+const dayText = format({ year: 'numeric', month: 'long', day: 'numeric' });
+const weekday = format({ weekday: 'long' });
+const heading = title || dayText;
+---
+
+<BaseLayout title={`${heading} · ${SITE.name}`} description={title || '日記'}>
+  <nav class="breadcrumb" aria-label="麵包屑">
+    <a href="/">首頁</a>
+    <span aria-hidden="true">/</span>
+    <a href="/diary/">日記</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{dayText}</span>
+  </nav>
+
+  <article>
+    <header class="diary-article-header">
+      <p class="diary-stamp">
+        <time datetime={date.toISOString()}>{dayText}</time>
+        <span aria-hidden="true">·</span>
+        <span>{weekday}</span>
+        {mood && <span class="diary-mood">{mood}</span>}
+      </p>
+      <h1>{heading}</h1>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  {
+    (older || newer) && (
+      <nav class="post-nav" aria-label="日記導覽">
+        {older && (
+          <a class="post-nav-item post-nav-prev" href={`/diary/${older.id}/`}>
+            <span class="post-nav-label">← 較早的一則</span>
+            <span class="post-nav-title">{older.data.title || '（無標題）'}</span>
+          </a>
+        )}
+        {newer && (
+          <a class="post-nav-item post-nav-next" href={`/diary/${newer.id}/`}>
+            <span class="post-nav-label">較新的一則 →</span>
+            <span class="post-nav-title">{newer.data.title || '（無標題）'}</span>
+          </a>
+        )}
+      </nav>
+    )
+  }
+</BaseLayout>

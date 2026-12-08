@@ -436,6 +436,123 @@ main {
   color: #fff;
 }
 
+/* ---------- 日記 ---------- */
+.diary-list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+
+.diary-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  gap: 1.2rem;
+  padding: 1.3rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.diary-list li:last-child .diary-entry {
+  border-bottom: 0;
+}
+
+.diary-date {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-top: 0.2rem;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.diary-weekday {
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+.diary-main h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0 0 0.35rem;
+}
+
+.diary-main h2 a {
+  color: var(--text);
+}
+
+.diary-main h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.diary-main h2 a:hover {
+  color: var(--accent);
+}
+
+.diary-excerpt {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.diary-mood {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.08rem 0.55rem;
+  font-size: 0.76rem;
+  line-height: 1.7;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--tag-text);
+}
+
+.diary-article-header {
+  padding-bottom: 1.4rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.diary-stamp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.84rem;
+  color: var(--text-soft);
+}
+
+.diary-stamp .diary-mood {
+  margin-top: 0;
+}
+
+.diary-article-header h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 4vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .diary-entry {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .diary-date {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+}
+
+
 /* ---------- 文章正文 ---------- */
 .article-header {
   padding-bottom: 1.6rem;

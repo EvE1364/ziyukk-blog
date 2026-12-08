@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DiaryCard from '../../components/DiaryCard.astro';
+import { SITE } from '../../consts';
+import { getCollection } from 'astro:content';
+
+const entries = (await getCollection('diary', ({ data }) => !data.draft)).sort((a, b) => {
+  const byDate = b.data.date.valueOf() - a.data.date.valueOf();
+  return byDate !== 0 ? byDate : a.id.localeCompare(b.id);
+});
+---
+
+<BaseLayout title={`日記 · ${SITE.name}`} description="日記">
+  <header class="page-header">
+    <p class="eyebrow">日記</p>
+    <h1 class="page-title">日記</h1>
+    <p class="page-lead">
+      {entries.length === 0 ? '還沒寫日記。' : `共 ${entries.length} 則，新到舊排列。`}
+    </p>
+  </header>
+
+  {
+    entries.length === 0 ? (
+      <p class="empty">還沒寫日記呢。</p>
+    ) : (
+      <ul class="diary-list">
+        {entries.map((entry) => (
+          <li>
+            <DiaryCard entry={entry} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>

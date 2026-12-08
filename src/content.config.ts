@@ -13,4 +13,15 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+// 日記集合：與文章完全分開，只有 /diary/ 看得到
+const diary = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/diary' }),
+  schema: z.object({
+    date: z.coerce.date(),
+    title: z.string().default(''),
+    mood: z.string().default(''),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, diary };

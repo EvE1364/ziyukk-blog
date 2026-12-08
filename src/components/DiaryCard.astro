@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'diary'>;
+}
+
+const { entry } = Astro.props;
+const { title, date, mood } = entry.data;
+
+const dayText = new Intl.DateTimeFormat('zh-HK', {
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'Asia/Hong_Kong',
+}).format(date);
+
+const weekday = new Intl.DateTimeFormat('zh-HK', {
+  weekday: 'long',
+  timeZone: 'Asia/Hong_Kong',
+}).format(date);
+
+// 列表卡片只取正文開頭，不另外要求寫摘要
+const plain = (entry.body ?? '')
+  .replace(/```[\s\S]*?```/g, ' ')
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/[#>*_`~]/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+const excerpt = plain.length > 64 ? `${plain.slice(0, 64)}…` : plain;
+---
+
+<article class="diary-entry">
+  <div class="diary-date">
+    <time datetime={date.toISOString()}>{dayText}</time>
+    <span class="diary-weekday">{weekday}</span>
+  </div>
+
+  <div class="diary-main">
+    {
+      title ? (
+        <h2>
+          <a href={`/diary/${entry.id}/`}>{title}</a>
+        </h2>
+      ) : (
+        <h2 class="visually-hidden">
+          <a href={`/diary/${entry.id}/`}>{dayText} 的日記</a>
+        </h2>
+      )
+    }
+    {excerpt && <p class="diary-excerpt">{excerpt}</p>}
+    {mood && <span class="diary-mood">{mood}</span>}
+  </div>
+</article>
