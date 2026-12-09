@@ -30,6 +30,16 @@ const format = (options: Intl.DateTimeFormatOptions) =>
 const dayText = format({ year: 'numeric', month: 'long', day: 'numeric' });
 const weekday = format({ weekday: 'long' });
 const heading = title || dayText;
+
+// 無標題的日記在導航裡顯示日期，跟內頁標題一致
+const navLabel = (other) =>
+  other.data.title ||
+  new Intl.DateTimeFormat('zh-HK', {
+    timeZone: 'Asia/Hong_Kong',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).format(other.data.date);
 ---
 
 <BaseLayout title={`${heading} · ${SITE.name}`} description={title || '日記'}>
@@ -63,13 +73,13 @@ const heading = title || dayText;
         {older && (
           <a class="post-nav-item post-nav-prev" href={`/diary/${older.id}/`}>
             <span class="post-nav-label">← 較早的一則</span>
-            <span class="post-nav-title">{older.data.title || '（無標題）'}</span>
+            <span class="post-nav-title">{navLabel(older)}</span>
           </a>
         )}
         {newer && (
           <a class="post-nav-item post-nav-next" href={`/diary/${newer.id}/`}>
             <span class="post-nav-label">較新的一則 →</span>
-            <span class="post-nav-title">{newer.data.title || '（無標題）'}</span>
+            <span class="post-nav-title">{navLabel(newer)}</span>
           </a>
         )}
       </nav>
