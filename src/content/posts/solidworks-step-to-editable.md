@@ -6,7 +6,7 @@ tags: ["機械", "SolidWorks"]
 draft: false
 ---
 
-有時用 AI 生成零件，或在網上找的開源模型，手上只有一個 `.step` 文件。右擊零件會發現打不開，也無法編輯，想微調細節很不方便。
+有時用 AI 生成零件，或從網上下載開源模型，拿到的只有 `.step` 檔。右擊它會發現打不開，也無法編輯，想微調細節很不方便。
 
 ![](/images/solidworks-step-to-editable/1.png)
 
