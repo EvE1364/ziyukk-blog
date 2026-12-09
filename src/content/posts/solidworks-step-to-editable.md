@@ -20,7 +20,7 @@ draft: false
 
    ![](/images/solidworks-step-to-editable/3.png)
 
-3. 此時再次右擊零件，可以看到出現了打開選項，點擊打開。
+3. 此時再次右擊零件，可以看到出現打開選項，點擊打開。
 
    ![](/images/solidworks-step-to-editable/4.png)
 
